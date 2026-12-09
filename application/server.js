@@ -171,7 +171,6 @@ app.get("/api/products", async (req, res) => {
                 <article class="product-card">
                   <a class="product-visual ${art.className}" href="#product-${escapeHtml(product.ProductId)}" aria-label="Discover ${escapeHtml(product.ProductName)}">
                     <span class="edition">NO. ${String(index + 1).padStart(2, "0")}</span>
-                    <span class="visual-glow"></span>
                     ${art.illustration}
                     <span class="quick-view">DISCOVER <span aria-hidden="true">↗</span></span>
                   </a>
@@ -203,10 +202,8 @@ app.get("/api/products", async (req, res) => {
                 :root {
                   color-scheme: dark;
                   --ink: #090909;
-                  --panel: #11100f;
                   --gold: #c9ab72;
                   --gold-light: #ead9b4;
-                  --muted: #89847a;
                   --paper: #f2eee6;
                 }
                 * { box-sizing: border-box; }
@@ -307,7 +304,7 @@ app.get("/api/products", async (req, res) => {
                 }
                 .product-grid {
                   display: grid;
-                  grid-template-columns: repeat(4, minmax(0, 1fr));
+                  grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
                   gap: 17px;
                   padding-top: 20px;
                 }
